@@ -10,7 +10,7 @@ I created a project that analyzes high school tennis match results and organizes
 ### 2. 'car_crash_analysis.py'
 **Research Question**: How do traffic accidents vary across New Jersey, and what patterns might be associated with increased crash risk?
 
-I accessed at public traffic accident data from New Jersey to look for trends across different locations and conditions. I used Python libraries like SciPy to conduct chi-square hypothesis testing and Scikit-learn to build Random Forest models that explored patterns in accident data.
+I accessed public traffic accident data from New Jersey to look for trends across different locations and conditions. I used Python libraries like SciPy to conduct chi-square hypothesis testing and Scikit-learn to build Random Forest models that explored patterns in accident data.
 
 ### 3. 'soccer_match_data.py'
 **Research Question**: How can different player statistics be combined to measure individual performances in soccer?
