@@ -1,7 +1,7 @@
 import pandas as pd 
 import numpy as np
 
-#high school match logs
+#1 high school match logs
 match_logs = [
     #barnegat vs henry hudson
     {"date": "8/25", "team_a": "Barnegat", "team_b": "Henry Hudson", "flight": "1S", "winner": "Henry Hudson", "score": "7-6(6), 4-6, 10-5"},
@@ -189,19 +189,17 @@ match_logs = [
 
 df = pd.DataFrame(match_logs)
 
-print("\n--- ALL MATCH RESULTS ---") 
+print("All Match Results") 
 print(df.to_string(index=False)) 
 
-#MATCHES PLAYED PER TEAM 
-print("\n--- MATCHES PLAYED PER TEAM (RAW SLOTS) ---") 
+print("Matches Played Per Team") 
 print(df["team_a"].value_counts()) 
-
-#ACTUAL DUAL MATCHES PLAYED PER TEAM 
+ 
 all_teams = pd.concat([df["team_a"], df["team_b"]]) 
-print("\n--- ACTUAL DUAL MATCHES PLAYED PER TEAM ---") 
+print("Actual Dual Matches Player Per Team") 
 print(all_teams.value_counts()) 
 
-#OVERALL DUAL MATCH STANDINGS 
+#2 dual match standings 
 dual_results = [] 
 
 for (date, team_a, team_b), group in df.groupby(["date", "team_a", "team_b"]): 
@@ -213,7 +211,7 @@ for (date, team_a, team_b), group in df.groupby(["date", "team_a", "team_b"]):
 
 dual_df = pd.DataFrame(dual_results) 
 
-#WINS AND LOSSES PER TEAM 
+#3 wins and losses
 wins = dual_df["Winner"].value_counts() 
 losses = dual_df["Loser"].value_counts() 
 
@@ -228,24 +226,23 @@ standings["Win %"] = np.where(
     total_duals > 0, (standings["Wins"] / total_duals * 100).round(1), 0.0 
 ) 
 
-#SORT STANDINGS 
+#4 sort
 standings = standings.sort_values(by=["Wins", "Win %"], ascending=False) 
-print("\n--- TEAM DUAL MATCH STANDINGS ---") 
+print("Team Dual Match Standings") 
 print(standings.to_string()) 
-
-#WINS BY FLIGHT SLOT 
-print("\n--- WINS BY FLIGHT SLOT ---") 
+ 
+print("Wins by Flight") 
 flight_piv = pd.crosstab(df["flight"], df["winner"]) 
 print(flight_piv) 
 print(f"\nTotal individual player match slots recorded: {len(df)}")
 
-#TIEBREAK MATCHES FILTER 
+#5 tiebreak matches 
 tiebreak_pattern = r"7-6|\b1[0-9]-\d+\b|\b20-\d+\b" 
 tiebreak_matches = df[
     df["score"].str.contains(tiebreak_pattern, regex=True, na=False) 
 ] 
 
-print("\n--- TIEBREAK MATCHES ---") 
+print("Tiebreak Matches") 
 print(tiebreak_matches.to_string(index=False))
 
 division_teams = [
@@ -259,10 +256,9 @@ division_teams = [
     "Point Pleasant Beach"
 ]
 
-#ONLY DIVISION TEAMS
+#6 sort for division teams
 df_div = df[df["team_a"].isin(division_teams) | df["team_b"].isin(division_teams)]
 
-#DUAL MATCHES
 dual_results_div = []
 
 for (date, team_a, team_b), group in df_div.groupby(["date", "team_a", "team_b"]):
@@ -276,11 +272,10 @@ for (date, team_a, team_b), group in df_div.groupby(["date", "team_a", "team_b"]
 
 dual_df_div = pd.DataFrame(dual_results_div)
 
-#WINS AND LOSSES
 wins_div = dual_df_div["Winner"].value_counts()
 losses_div = dual_df_div["Loser"].value_counts()
 
-#STANDINGS TABLE
+#7 standings table
 standings_div = pd.DataFrame(index=division_teams)
 standings_div["Wins"] = standings_div.index.map(wins_div).fillna(0).astype(int)
 standings_div["Losses"] = standings_div.index.map(losses_div).fillna(0).astype(int)
@@ -288,13 +283,13 @@ standings_div["Losses"] = standings_div.index.map(losses_div).fillna(0).astype(i
 total_duals = standings_div["Wins"] + standings_div["Losses"]
 standings_div["Win %"] = (standings_div["Wins"] / total_duals.replace(0, 1) * 100).round(1)
 
-#SORT
+#8 sort again
 standings_div = standings_div.sort_values(by=["Wins", "Win %"], ascending=False)
 
-print("\n--- DIVISION STANDINGS ---")
+print("Division Standings")
 print(standings_div.to_string())
 
-#COMPARISON TABLE
+#9 comparing
 manchester = "Manchester"
 comparison_rows = []
 
@@ -322,5 +317,5 @@ for team in division_teams:
 
 comparison_df = pd.DataFrame(comparison_rows)
 
-print("\n--- MANCHESTER VS DIVISION TEAMS ---")
+print("Manchester vs Division Teams")
 print(comparison_df.to_string(index=False))
