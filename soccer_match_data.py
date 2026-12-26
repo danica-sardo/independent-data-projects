@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 
-#1 load dataset directly in python
+#1 load dataset
 data = {
     'player_id': ['P01', 'P02', 'P03', 'P04'],
     'position': ['Center Mid', 'Center Def', 'Forward', 'Winger'],
@@ -18,7 +18,7 @@ df = pd.DataFrame(data)
 #2 calculate pass completion rate
 df['pass_accuracy'] = (df['passes_completed'] / df['passes_attempted']) * 100
 
-#3 compute weighted player impact score
+#3 weighted player impact score
 # weights: pass accuracy (40%), tackle success (30%), goal contribution (30%)
 df['impact_score'] = (
     (df['pass_accuracy'] * 0.4) +
