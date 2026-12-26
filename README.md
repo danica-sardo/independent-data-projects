@@ -1,22 +1,22 @@
 # independent-data-projects
-A portfolio of independently developed Python data pipelines and analytical models exploring public infrastructure metrics and athletic performance trends.
+A portfolio of Python projects I developed independently to explore data and analyze real-world performance and trends.
 
-# Repository Portfolio
+# Project Research Question and Descriptions
 ### 1. 'tennis_opponent_performance_analyzer.py'
-**Research Question**: To what extent can individual match statistics and tiebreaker performance be used to evaluate competitive standings and identify patterns in tennis performance?
+**Research Question**: How can match results and tiebreaker performance help evaluate individual players and team standings?
 
-A competitive tennis analytics tool that aggregates individual match flight records into dynamic dual-match divisional standings, incorporates regex-based string filtering to indentify high-pressure tiebreakers.
+I created a project that analyzes high school tennis match results and organizes the teams in the C South Division into standings. It tracks wins, losses, winning percentages, and individual position performance. I also used regular expressions to analyze high-pressure tiebreakers.
 
 ### 2. 'car_crash_analysis.py'
-**Research Question**: To what extent do roadway incidents vary across New Jersey municipalities, and can statistical analysis and machine learning identify patterns associated with increased crash risk?
+**Research Question**: How do traffic accidents vary across New Jersey, and what patterns might be associated with increased crash risk?
 
-A data analysis pipeline examining roadway safety trends across New Jersey municipalities. Utilizes inferential chi-square hypothesis testing (SciPy) and Random Forest classification models to identify patterns and potential risk factors in roadway incidents.
+I accessed at public traffic accident data from New Jersey to look for trends across different locations and conditions. I used Python libraries like SciPy to conduct chi-square hypothesis testing and Scikit-learn to build Random Forest models that explored patterns in accident data.
 
 ### 3. 'soccer_match_data.py'
-**Research Question**: How can weighted performance metrics be used to quantify individual player contributions and evaluate overall effectiveness in soccer?
+**Research Question**: How can different player statistics be combined to measure individual performances in soccer?
 
-A feature-engineered sports analytics framework that processes and normalizes multiple player performance metrics to calculate custom weighted player impact scores.
+I developed a project that combines multiple soccer statistics into a weighted score to evaluate player performance. I assigned different weights to passing accuracy, tackle success, and goal contributions to calculate an overall player impact score.
 
-# Core Technology Stack
+# What Was Used
 - Languages: Python
 - Libraries: Pandas, NumPy, Scikit-Learn, SciPy, Matplotlib
